@@ -9,33 +9,53 @@
   <link rel="stylesheet" href="assets/brand.css">
   <link rel="stylesheet" href="assets/components.css">
   <style>
-    /* Carte de visite : une étiquette de vêtement suspendue (C20) */
-    body { font-family: var(--font-ui); min-height: 100vh; padding: 150px 16px 40px; overflow-x: hidden; }
-    .hang-tag .xstitch { width: 86px; margin-bottom: 8px; }
-    .hang-tag h1 { font: 400 2.3rem/1.05 var(--font-display); letter-spacing: -.03em; margin: 0; }
-    .hang-tag .metier { font: 600 1.35rem/1.2 var(--font-script); color: var(--accent); margin: 4px 0 14px; }
-    .hang-tag .lead { color: var(--muted); margin: 14px auto 22px; max-width: 32ch; font-size: .98rem; }
-    .crows { display: grid; gap: 9px; text-align: left; }
+    /* Carte de visite : une étiquette de vêtement suspendue (C20).
+       Objectif : tout tient sur un seul écran, sans défiler, du petit téléphone à l'ordinateur. */
+    :root { --hang: clamp(32px, 7.5svh, 110px); }   /* longueur du fil au-dessus de l'étiquette */
+    body { font-family: var(--font-ui); min-height: 100svh; padding: var(--hang) 14px 14px; display: flex; justify-content: center; align-items: flex-start; }
+    .hang-tag { padding: 56px 26px 20px; }
+    .hang-tag .eyelet { top: 20px; }
+    .hang-tag .string { height: calc(var(--hang) + 40px); bottom: calc(100% - 30px); }
+    .hang-tag .xstitch { width: 64px; margin-bottom: 2px; }
+    .hang-tag h1 { font: 400 clamp(1.8rem, 4.6svh, 2.3rem)/1.05 var(--font-display); letter-spacing: -.03em; margin: 0; }
+    .hang-tag .metier { font: 600 1.25rem/1.2 var(--font-script); color: var(--accent); margin: 3px 0 10px; }
+    .hang-tag .lead { display: none; color: var(--muted); margin: 4px auto 0; max-width: 32ch; font-size: .95rem; }
+    .crows { display: grid; gap: 8px; text-align: left; margin-top: 16px; }
     .crow {
-      position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px;
-      background: var(--bg2); text-decoration: none; color: var(--ink); font-weight: 500; word-break: break-word;
+      position: relative; display: flex; align-items: center; gap: 13px; padding: 12px 15px; border-radius: 13px;
+      background: var(--bg2); text-decoration: none; color: var(--ink); font-weight: 500; overflow-wrap: anywhere;
       transition: background .3s, color .3s; --inset: 4px; --stitch-c: transparent;
     }
     .crow:hover, .crow:focus-visible { background: var(--accent); color: var(--on-accent); --stitch-c: color-mix(in srgb, var(--on-accent) 70%, transparent); }
     .crow .ico { width: 20px; height: 20px; color: var(--accent); transition: color .3s; }
     .crow:hover .ico { color: inherit; }
     .crow small { margin-left: auto; opacity: .6; font-weight: 400; white-space: nowrap; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 6px; }
-    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 20px 0 4px; }
+    /* trois actions sur une seule ligne */
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+    .act {
+      display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 4px; border-radius: 12px;
+      border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 .76rem/1.1 var(--font-ui); cursor: pointer;
+    }
+    .act:hover { border-color: var(--accent); color: var(--accent); }
+    .act .ico { width: 18px; height: 18px; }
+    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
     .strip :is(img, .g-ph) { aspect-ratio: 1; border-radius: 50%; }
     .strip .g-ph::after { display: none; }
     .strip .g-ph::before { font-size: 1.3rem; }
-    .more { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; color: var(--ink); text-decoration: none; font-weight: 500; }
-    .more:hover { color: var(--accent); }
-    .more .ico { width: 16px; height: 16px; }
-    .tiny { margin-top: 18px; font-size: .76rem; color: var(--muted); }
-    .tiny a { color: inherit; }
-    @media (max-width: 420px) { body { padding: 120px 14px 32px; } .hang-tag { width: calc(100% - 10px); padding: 66px 20px 26px; } .crow small { display: none; } }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; font-size: .8rem; }
+    .foot-row a { color: var(--muted); }
+    .foot-row .more { display: inline-flex; gap: 6px; align-items: center; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .9rem; }
+    .foot-row .more:hover { color: var(--accent); }
+    .foot-row .more .ico { width: 15px; height: 15px; }
+
+    /* grand écran : on peut se permettre l'accroche */
+    @media (min-height: 900px) { .hang-tag .lead { display: block; } }
+    /* écran peu haut : on retire les photos */
+    @media (max-height: 700px) { .strip { display: none; } .hang-tag .xstitch { width: 48px; } }
+    /* très peu haut (petit téléphone, paysage) : l'essentiel seulement */
+    @media (max-height: 590px) { .hang-tag .xstitch, .hang-tag .dispo { display: none; } .hang-tag { padding-top: 44px; } .crows { margin-top: 8px; } }
+    /* téléphone étroit */
+    @media (max-width: 420px) { .hang-tag { width: calc(100% - 10px); padding-inline: 18px; } .crow small { display: none; } }
   </style>
 </head>
 <body class="linen grain">
@@ -56,14 +76,16 @@
     </div>
 
     <div class="actions">
-      <button class="chip-btn" data-vcard><svg class="ico"><use href="#i-contact"/></svg>Ajouter aux contacts</button>
-      <button class="chip-btn" data-share><svg class="ico"><use href="#i-share"/></svg>Partager</button>
-      <button class="chip-btn" data-copy="email" data-if="email"><svg class="ico"><use href="#i-copy"/></svg>Copier l'e-mail</button>
+      <button class="act" data-vcard><svg class="ico"><use href="#i-contact"/></svg>Enregistrer</button>
+      <button class="act" data-share><svg class="ico"><use href="#i-share"/></svg>Partager</button>
+      <button class="act" data-copy="email" data-if="email"><svg class="ico"><use href="#i-copy"/></svg>Copier l'e-mail</button>
     </div>
 
     <div class="strip" data-gallery="4" data-captions="off"></div>
-    <a class="more" href="index.html">Découvrir l'atelier <svg class="ico"><use href="#i-arrow"/></svg></a>
-    <div class="tiny"><span data-site="ville"></span> · <a href="mentions-legales.html">Mentions légales</a></div>
+    <div class="foot-row">
+      <a class="more" href="index.html">Découvrir l'atelier <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
   </main>
 
   <script src="config.js"></script>

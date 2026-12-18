@@ -64,5 +64,5 @@ window.SITE = {
   instagramPosts: [],
 
   palette: "",      // vide = palette par défaut du design ; sinon "craie", "indigo", "lin", "sauge", "encre", "poudre", "nuit"
-  apercu: true      // true = affiche le sélecteur de couleurs (à passer à false à la mise en ligne)
+  apercu: false     // true = affiche le sélecteur de couleurs (ou ajouter ?apercu à l'adresse)
 };
