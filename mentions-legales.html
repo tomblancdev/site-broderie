@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/brand.css">
+  <style>
+    main { max-width: 720px; margin: 0 auto; padding: 50px 24px 70px; }
+    h1 { font-family: var(--font-serif); font-weight: 400; font-size: 2.4rem; }
+    h2 { font-size: 1.1rem; margin-top: 34px; color: var(--accent); }
+    .todo { background: var(--soft); padding: 0 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="javascript:history.back()">← Retour</a></p>
+    <h1>Mentions légales</h1>
+
+    <h2>Éditrice du site</h2>
+    <p><span data-site="nom"></span><br>
+      <span class="todo">Prénom NOM</span> — <span class="todo">entrepreneuse individuelle (micro-entreprise)</span><br>
+      SIRET : <span class="todo">000 000 000 00000</span><br>
+      Adresse : <span class="todo">adresse postale</span><br>
+      Contact : <a data-href="email" data-site="email" href="#"></a> · <a data-href="telephone" data-site="telephone" href="#"></a></p>
+
+    <h2>Hébergement</h2>
+    <p><span class="todo">Nom de l'hébergeur, adresse et téléphone</span> (par ex. Netlify, GitHub Pages, OVHcloud…).</p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>Ce site ne collecte aucune donnée personnelle et n'utilise pas de cookie de mesure d'audience.
+      Les messages envoyés par e-mail ou par téléphone servent uniquement à répondre à votre demande.</p>
+    <p>Les publications Instagram ne sont chargées que si vous cliquez sur le bouton prévu à cet effet ;
+      Instagram (Meta) peut alors déposer ses propres cookies, selon sa politique de confidentialité.</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les créations, photos et textes présentés sur ce site sont la propriété de <span data-site="nom"></span>.
+      Toute reproduction sans autorisation est interdite.</p>
+
+    <div data-credits-block>
+      <h2>Crédits photos</h2>
+      <p>Certaines photos d'illustration proviennent de Wikimedia Commons, sous licence Creative Commons :</p>
+      <ul data-credits style="font-size:.9rem"></ul>
+    </div>
+  </main>
+  <script src="config.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

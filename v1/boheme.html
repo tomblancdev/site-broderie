@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="poudre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bohème — broderie</title>
+  <meta name="description" content="Broderie à la main et créations textiles uniques ou sur-mesure.">
+  <link rel="stylesheet" href="../assets/brand.css">
+  <style>
+    /* ===== Design « Bohème » : ludique, arrondi, esprit carnet de couture ===== */
+    body { background:
+      radial-gradient(circle at 8% 12%, var(--soft) 0 140px, transparent 141px),
+      radial-gradient(circle at 96% 38%, var(--bg2) 0 220px, transparent 221px), var(--bg); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .logo { font-family: var(--font-script); font-size: 2.1rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .pill { display: inline-block; padding: 11px 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 500; border: 0; font: inherit; cursor: pointer; }
+    .pill.light { background: var(--bg); color: var(--ink); outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+    .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
+    .hero h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; margin: 0 0 6px; }
+    .hero .script { font-family: var(--font-script); font-size: 1.9rem; color: var(--accent2); transform: rotate(-3deg); display: inline-block; }
+    .hero p { font-size: 1.1rem; max-width: 36ch; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+    .hoop { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 12px solid #c9a27a; box-shadow: 0 0 0 4px #a77d55, 0 18px 40px rgba(0,0,0,.15); }
+    .hoop .g-ph { aspect-ratio: 1; height: 100%; }
+
+    h2 { font-family: var(--font-script); font-size: 2.8rem; color: var(--accent); margin: 0 0 6px; text-align: center; }
+    .sub { text-align: center; color: var(--muted); margin: 0 0 40px; }
+    section { padding: 60px 0; }
+
+    /* galerie façon polaroïds épinglés */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
+    .gallery .g-item { background: #fff; padding: 12px 12px 6px; box-shadow: 0 8px 22px rgba(0,0,0,.1); transform: rotate(-2deg); transition: transform .25s; }
+    .gallery .g-item:nth-child(even) { transform: rotate(2.2deg); }
+    .gallery .g-item:hover { transform: rotate(0) scale(1.03); }
+    .gallery .g-ph, .gallery img { aspect-ratio: 1; }
+    .gallery figcaption { font-family: var(--font-script); font-size: 1.35rem; text-align: center; color: #3d2430; padding: 6px 0 2px; }
+
+    .about { background: var(--bg); border-radius: 28px; padding: 44px; outline: 2px dashed var(--accent); outline-offset: -14px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; }
+    .about h2 { text-align: left; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; align-content: center; }
+    .tags li { background: var(--bg2); padding: 9px 16px; border-radius: 999px; font-size: .95rem; }
+    .tags li:nth-child(odd) { background: var(--soft); }
+
+    .insta { text-align: center; }
+    .insta-posts { margin-top: 30px; }
+
+    .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .contact a { display: block; text-align: center; text-decoration: none; background: var(--bg); border-radius: 24px; padding: 30px 16px; box-shadow: 0 6px 18px rgba(0,0,0,.07); transition: transform .2s; word-break: break-word; }
+    .contact a:hover { transform: translateY(-4px); }
+    .contact .ico { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.5rem; }
+    .contact a:nth-child(2) .ico { background: var(--accent2); }
+    .contact strong { display: block; font-family: var(--font-script); font-size: 1.6rem; }
+
+    footer { text-align: center; padding: 30px 0 40px; color: var(--muted); font-size: .85rem; }
+
+    @media (max-width: 780px) {
+      .hero, .about { grid-template-columns: 1fr; }
+      .hoop { max-width: 300px; margin: 0 auto; order: -1; }
+      .gallery { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+      .contact { grid-template-columns: 1fr; }
+      .about { padding: 34px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#" data-logo data-site="nom">Atelier</a>
+      <a class="pill" href="#contact">Me contacter</a>
+    </header>
+
+    <div class="hero">
+      <div>
+        <span class="script">bonjour, bienvenue à l'atelier !</span>
+        <h1 data-site="metier">Broderie</h1>
+        <p data-site="accroche"></p>
+        <div class="actions">
+          <a class="pill" href="#creations">Mes créations</a>
+          <a class="pill light" data-if="instagram" data-href="instagram" href="#">Instagram</a>
+        </div>
+      </div>
+      <div class="hoop"><div class="g-ph ph-0" role="img" aria-label="Photo à venir"></div></div>
+    </div>
+  </div>
+
+  <section id="creations">
+    <div class="wrap">
+      <h2>Mes créations</h2>
+      <p class="sub">Chaque pièce est brodée à la main, point après point.</p>
+      <div class="gallery" data-gallery="6"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <h2>Qui suis-je ?</h2>
+          <p data-site="presentation"></p>
+        </div>
+        <ul class="tags" data-list="prestations"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="insta" data-if="instagram">
+    <div class="wrap">
+      <h2>Suivez l'aiguille</h2>
+      <p class="sub">Les ouvrages en cours sont sur Instagram : <a data-href="instagram" href="#" data-site="instagram"></a></p>
+      <a class="pill" data-href="instagram" href="#">Suivre sur Instagram</a>
+      <span data-insta-optin><button class="pill light" data-insta-load="#ig-posts">Voir les publications ici</button></span>
+      <div class="insta-posts" id="ig-posts"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>On papote ?</h2>
+      <p class="sub">Une commande, une idée de cadeau, une question : je réponds avec plaisir.</p>
+      <div class="contact">
+        <a data-if="telephone" data-href="telephone" href="#"><span class="ico">☎</span><strong>Appeler</strong><span data-site="telephone"></span></a>
+        <a data-if="email" data-href="email" href="#"><span class="ico">✉</span><strong>Écrire</strong><span data-site="email"></span></a>
+        <a data-if="instagram" data-href="instagram" href="#"><span class="ico">◎</span><strong>Instagram</strong><span data-site="instagram"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Fait main à <span data-site="ville"></span> · © <span data-site="annee"></span> <span data-site="nom"></span> · <a href="../mentions-legales.html">Mentions légales</a>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

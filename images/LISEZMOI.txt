@@ -1,0 +1,3 @@
+Déposez ici les photos des créations (JPG ou WebP, 1600 px de large maximum),
+puis indiquez-les dans config.js, rubrique "galerie", par exemple :
+  { src: "images/tote-bag.jpg", legende: "Tote bag personnalisé" }

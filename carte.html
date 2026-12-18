@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="craie">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte de visite — broderie</title>
+  <meta name="description" content="Carte de visite : téléphone, e-mail et Instagram.">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <style>
+    /* Carte de visite : une étiquette de vêtement suspendue (C20) */
+    body { font-family: var(--font-ui); min-height: 100vh; padding: 150px 16px 40px; overflow-x: hidden; }
+    .hang-tag .xstitch { width: 86px; margin-bottom: 8px; }
+    .hang-tag h1 { font: 400 2.3rem/1.05 var(--font-display); letter-spacing: -.03em; margin: 0; }
+    .hang-tag .metier { font: 600 1.35rem/1.2 var(--font-script); color: var(--accent); margin: 4px 0 14px; }
+    .hang-tag .lead { color: var(--muted); margin: 14px auto 22px; max-width: 32ch; font-size: .98rem; }
+    .crows { display: grid; gap: 9px; text-align: left; }
+    .crow {
+      position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px;
+      background: var(--bg2); text-decoration: none; color: var(--ink); font-weight: 500; word-break: break-word;
+      transition: background .3s, color .3s; --inset: 4px; --stitch-c: transparent;
+    }
+    .crow:hover, .crow:focus-visible { background: var(--accent); color: var(--on-accent); --stitch-c: color-mix(in srgb, var(--on-accent) 70%, transparent); }
+    .crow .ico { width: 20px; height: 20px; color: var(--accent); transition: color .3s; }
+    .crow:hover .ico { color: inherit; }
+    .crow small { margin-left: auto; opacity: .6; font-weight: 400; white-space: nowrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 6px; }
+    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 20px 0 4px; }
+    .strip :is(img, .g-ph) { aspect-ratio: 1; border-radius: 50%; }
+    .strip .g-ph::after { display: none; }
+    .strip .g-ph::before { font-size: 1.3rem; }
+    .more { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; color: var(--ink); text-decoration: none; font-weight: 500; }
+    .more:hover { color: var(--accent); }
+    .more .ico { width: 16px; height: 16px; }
+    .tiny { margin-top: 18px; font-size: .76rem; color: var(--muted); }
+    .tiny a { color: inherit; }
+    @media (max-width: 420px) { body { padding: 120px 14px 32px; } .hang-tag { width: calc(100% - 10px); padding: 66px 20px 26px; } .crow small { display: none; } }
+  </style>
+</head>
+<body class="linen grain">
+  <main class="hang-tag stitched sway" data-reveal>
+    <span class="string" aria-hidden="true"></span><span class="eyelet" aria-hidden="true"></span>
+    <span class="woven" aria-hidden="true">fait main</span>
+
+    <div class="xstitch" data-xstitch data-logo></div>
+    <h1 data-site="nom">Atelier</h1>
+    <div class="metier" data-site="metier"></div>
+    <span class="dispo" data-if="disponibilite" data-site="disponibilite"></span>
+    <p class="lead" data-site="accroche"></p>
+
+    <div class="crows">
+      <a class="crow stitched" data-if="telephone" data-href="telephone" href="#"><svg class="ico"><use href="#i-tel"/></svg><span data-site="telephone"></span><small>Appeler</small></a>
+      <a class="crow stitched" data-if="email" data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg><span data-site="email"></span><small>Écrire</small></a>
+      <a class="crow stitched" data-if="instagram" data-href="instagram" href="#"><svg class="ico"><use href="#i-insta"/></svg><span data-site="instagram"></span><small>Instagram</small></a>
+    </div>
+
+    <div class="actions">
+      <button class="chip-btn" data-vcard><svg class="ico"><use href="#i-contact"/></svg>Ajouter aux contacts</button>
+      <button class="chip-btn" data-share><svg class="ico"><use href="#i-share"/></svg>Partager</button>
+      <button class="chip-btn" data-copy="email" data-if="email"><svg class="ico"><use href="#i-copy"/></svg>Copier l'e-mail</button>
+    </div>
+
+    <div class="strip" data-gallery="4" data-captions="off"></div>
+    <a class="more" href="index.html">Découvrir l'atelier <svg class="ico"><use href="#i-arrow"/></svg></a>
+    <div class="tiny"><span data-site="ville"></span> · <a href="mentions-legales.html">Mentions légales</a></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/components.js"></script>
+</body>
+</html>

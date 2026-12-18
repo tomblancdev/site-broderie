@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="lin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier — broderie</title>
+  <meta name="description" content="Broderie à la main et créations textiles uniques ou sur-mesure.">
+  <link rel="stylesheet" href="../assets/brand.css">
+  <style>
+    /* ===== Design « Atelier » : chaleureux, classique, centré ===== */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .logo { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; text-decoration: none; }
+    nav a { margin-left: 22px; text-decoration: none; font-size: .95rem; color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+
+    .hero { text-align: center; padding: 70px 0 60px; }
+    .hand { font-family: var(--font-script); color: var(--accent); font-size: 1.7rem; }
+    .hero h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.05; margin: 6px 0 10px; }
+    .hero .metier { text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; color: var(--muted); }
+    .hero p.lead { font-family: var(--font-serif); font-style: italic; font-size: 1.4rem; max-width: 34ch; margin: 22px auto 30px; }
+    .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 500; margin: 4px; }
+    .btn-main { background: var(--accent); color: var(--on-accent); }
+    .btn-ghost { border: 1.5px solid var(--ink); }
+    .btn:hover { opacity: .88; }
+
+    /* le « point de couture » qui sépare les sections */
+    .stitch { border: 0; height: 2px; margin: 0 auto; width: min(420px, 70%);
+      background: repeating-linear-gradient(90deg, var(--accent) 0 14px, transparent 14px 24px); }
+
+    section { padding: 80px 0; }
+    h2 { font-family: var(--font-serif); font-weight: 400; font-size: 2.4rem; text-align: center; margin: 0 0 40px; }
+    .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+    .about .g-ph { border-radius: 200px 200px var(--radius) var(--radius); }
+    .about h2 { text-align: left; margin-bottom: 18px; }
+    .about ul { padding: 0; list-style: none; }
+    .about li { padding: 8px 0 8px 28px; position: relative; }
+    .about li::before { content: "✕"; position: absolute; left: 0; color: var(--accent); font-size: .85rem; top: 10px; }
+
+    .bg-alt { background: var(--bg2); }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .gallery .g-item { border-radius: var(--radius); }
+    .gallery img, .gallery .g-ph { border-radius: var(--radius); }
+    .gallery figcaption { text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; margin-top: 8px; }
+
+    .insta { text-align: center; }
+    .insta p { max-width: 46ch; margin: 0 auto 24px; color: var(--muted); }
+    .insta-posts { margin-top: 30px; }
+
+    .contact-card { max-width: 640px; margin: 0 auto; text-align: center; background: var(--bg); border-radius: var(--radius);
+      padding: 48px 32px; outline: 2px dashed var(--accent); outline-offset: -12px; }
+    .contact-card a.line { display: block; font-family: var(--font-serif); font-size: 1.7rem; text-decoration: none; margin: 10px 0; }
+    .contact-card a.line:hover { color: var(--accent); }
+    .contact-card small { display: block; text-transform: uppercase; letter-spacing: .18em; color: var(--muted); font-size: .72rem; margin-top: 18px; }
+
+    footer { text-align: center; padding: 34px 0; font-size: .85rem; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .about { grid-template-columns: 1fr; gap: 30px; }
+      .about .g-ph { max-width: 320px; margin: 0 auto; }
+      .gallery { grid-template-columns: 1fr 1fr; gap: 14px; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#" data-logo data-site="nom">Atelier</a>
+      <nav>
+        <a href="#apropos">L'atelier</a>
+        <a href="#creations">Créations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="hand">fait main avec amour</div>
+      <h1 data-site="nom">Atelier</h1>
+      <div class="metier" data-site="metier"></div>
+      <p class="lead" data-site="accroche"></p>
+      <a class="btn btn-main" href="#contact">Me contacter</a>
+      <a class="btn btn-ghost" data-href="instagram" data-if="instagram" href="#">Instagram</a>
+    </div>
+    <hr class="stitch">
+
+    <section id="apropos" class="about">
+      <div class="g-ph ph-1" role="img" aria-label="Photo de l'atelier"></div>
+      <div>
+        <h2>L'atelier</h2>
+        <p data-site="presentation"></p>
+        <ul data-list="prestations" data-if="prestations"></ul>
+        <p data-if="ville">📍 <span data-site="ville"></span></p>
+      </div>
+    </section>
+  </div>
+
+  <section id="creations" class="bg-alt">
+    <div class="wrap">
+      <h2>Quelques créations</h2>
+      <div class="gallery" data-gallery="6"></div>
+    </div>
+  </section>
+
+  <section class="insta wrap" data-if="instagram">
+    <h2>Sur Instagram</h2>
+    <p>Les nouveautés, les coulisses et les pièces en cours de broderie sont à suivre sur <a data-href="instagram" href="#" data-site="instagram"></a>.</p>
+    <a class="btn btn-main" data-href="instagram" href="#">Suivre sur Instagram</a>
+    <div data-insta-optin style="margin-top:22px">
+      <button class="btn btn-ghost" style="background:none;cursor:pointer;font:inherit;color:inherit" data-insta-load="#ig-posts">Afficher les dernières publications</button>
+      <div class="insta-note">Le contenu est chargé depuis Instagram (Meta) qui peut déposer des cookies.</div>
+    </div>
+    <div class="insta-posts" id="ig-posts"></div>
+  </section>
+
+  <section id="contact" class="bg-alt">
+    <div class="wrap">
+      <h2>Une envie, un projet ?</h2>
+      <div class="contact-card">
+        <p>Pour une commande, une personnalisation ou simplement une question, n'hésitez pas :</p>
+        <small data-if="telephone">Téléphone</small>
+        <a class="line" data-if="telephone" data-href="telephone" data-site="telephone" href="#"></a>
+        <small data-if="email">E-mail</small>
+        <a class="line" data-if="email" data-href="email" data-site="email" href="#"></a>
+        <small data-if="instagram">Instagram</small>
+        <a class="line" data-if="instagram" data-href="instagram" data-site="instagram" href="#"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span data-site="annee"></span> <span data-site="nom"></span> · <a href="../mentions-legales.html">Mentions légales</a>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

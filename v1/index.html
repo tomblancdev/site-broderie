@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propositions de site — broderie</title>
+  <link rel="stylesheet" href="../assets/brand.css">
+  <style>
+    /* Page de présentation des maquettes (à remplacer par le design choisi) */
+    body { background: #f4f2ef; color: #222; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-family: var(--font-serif); font-weight: 600; font-size: 2.6rem; margin: 0; }
+    .intro { color: #555; max-width: 64ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; margin-top: 34px; }
+    .item { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; }
+    .frame { position: relative; height: 300px; overflow: hidden; background: #eee; }
+    .frame iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 1100px; border: 0; transform: scale(.3); transform-origin: 0 0; pointer-events: none; }
+    @media (min-width: 0) { .frame iframe { transform: scale(var(--s, .3)); } }
+    .body { padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+    .body h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .body p { margin: 0 0 16px; color: #555; font-size: .95rem; flex: 1; }
+    .body a { align-self: flex-start; background: #222; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: .9rem; }
+    .note { margin-top: 40px; font-size: .9rem; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Propositions de site</h1>
+    <p class="intro">Quatre mises en page possibles, avec les mêmes informations. Les couleurs et les polices ne sont pas définitives :
+      sur chaque page, la pastille « Couleurs » en bas à gauche permet d'essayer d'autres ambiances.</p>
+
+    <div class="grid">
+      <div class="item">
+        <div class="frame"><iframe src="atelier.html" title="Aperçu Atelier" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="body"><h2>1. Atelier</h2><p>Chaleureux et classique : tons lin, police élégante, coutures en pointillés. Le choix « sûr ».</p><a href="atelier.html">Ouvrir</a></div>
+      </div>
+      <div class="item">
+        <div class="frame"><iframe src="epure.html" title="Aperçu Épure" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="body"><h2>2. Épure</h2><p>Minimaliste et moderne, façon magazine : grande typographie, blanc, un fil rouge. Met les photos en valeur.</p><a href="epure.html">Ouvrir</a></div>
+      </div>
+      <div class="item">
+        <div class="frame"><iframe src="boheme.html" title="Aperçu Bohème" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="body"><h2>3. Bohème</h2><p>Ludique et tendre : écriture manuscrite, tambour à broder, photos en polaroïds. Très « fait main ».</p><a href="boheme.html">Ouvrir</a></div>
+      </div>
+      <div class="item">
+        <div class="frame"><iframe src="carte.html" title="Aperçu Carte de visite" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="body"><h2>4. Carte de visite</h2><p>Le plus simple : une seule carte avec contacts, Instagram et 4 photos. Idéal pour le lien dans la bio Instagram.</p><a href="carte.html">Ouvrir</a></div>
+      </div>
+    </div>
+    <p class="note">Les textes, contacts et photos se modifient dans <code>config.js</code> ; les couleurs et polices dans <code>assets/brand.css</code>.</p>
+  </div>
+  <script>
+    // ajuste l'échelle des aperçus à la largeur des cartes
+    function fit() { document.querySelectorAll('.frame').forEach(function (f) { f.style.setProperty('--s', f.clientWidth / 1280); }); }
+    addEventListener('resize', fit); fit();
+  </script>
+</body>
+</html>

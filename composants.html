@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="craie">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibliothèque de composants</title>
+  <meta name="robots" content="noindex">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <style>
+    /* Mise en page de la bibliothèque (ne fait pas partie du site) */
+    body { font-family: var(--font-ui); padding-bottom: 90px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+    .lib-head { padding: 56px 0 26px; }
+    .lib-head h1 { font: 400 clamp(2.4rem, 5vw, 3.8rem)/1 var(--font-display); letter-spacing: -.03em; margin: 0 0 14px; }
+    .lib-head p { color: var(--muted); max-width: 68ch; margin: 0 0 8px; }
+    .lib-nav { position: sticky; top: 0; z-index: 60; display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+    .lib-nav a { font-size: .85rem; text-decoration: none; padding: 7px 13px; border-radius: 999px; background: var(--bg2); }
+    .lib-nav a:hover { background: var(--accent); color: var(--on-accent); }
+    .group { padding-top: 40px; }
+    .group > h2 { font: 400 1.9rem var(--font-display); margin: 0 0 4px; }
+    .group > p { color: var(--muted); margin: 0 0 22px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 20px; }
+    .cmp { background: var(--surface); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 0 var(--line); scroll-margin-top: 70px; }
+    .cmp.keep { box-shadow: 0 0 0 2px var(--accent2); }
+    .cmp.maybe { box-shadow: 0 0 0 2px #d6a531; }
+    .cmp.no { opacity: .55; }
+    .cmp-top { display: flex; align-items: baseline; gap: 10px; }
+    .cmp-id { font: 600 .75rem var(--font-ui); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 4px 8px; border-radius: 6px; }
+    .cmp h3 { margin: 0; font: 500 1.15rem var(--font-ui); }
+    .cmp .used { margin-left: auto; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+    .cmp > p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .demo { position: relative; background: var(--bg); border-radius: 14px; padding: 26px; min-height: 160px; display: grid; place-items: center; overflow: hidden; }
+    .demo.flush { padding: 0; display: block; }
+    .demo.left { place-items: start; }
+    .vote { display: flex; gap: 6px; flex-wrap: wrap; }
+    .vote button { font: 500 .82rem var(--font-ui); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+    .vote button[aria-pressed="true"][data-v="keep"] { background: var(--accent2); color: #fff; border-color: transparent; }
+    .vote button[aria-pressed="true"][data-v="maybe"] { background: #d6a531; color: #fff; border-color: transparent; }
+    .vote button[aria-pressed="true"][data-v="no"] { background: var(--ink); color: var(--bg); border-color: transparent; }
+    .replay { font: 500 .78rem var(--font-ui); position: absolute; right: 10px; top: 10px; z-index: 6; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+    .tally { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: .88rem; box-shadow: 0 12px 30px rgba(0,0,0,.25); white-space: nowrap; }
+    .tally button { font: 500 .85rem var(--font-ui); border: 0; border-radius: 999px; padding: 9px 16px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+    .palette-switch { bottom: 76px; }
+    .demo-scroll { height: 300px; overflow: auto; padding: 24px 30px; }
+    .demo-scroll p { position: relative; z-index: 1; max-width: 40ch; margin: 0 0 120px; font: 400 1.3rem/1.3 var(--font-display); }
+    .demo-title { font: 400 clamp(2rem, 5vw, 3.2rem)/1 var(--font-display); letter-spacing: -.03em; margin: 0; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center; }
+    .reveal-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+    .reveal-demo div { height: 90px; border-radius: 12px; background: var(--bg2); }
+    @media (max-width: 600px) {
+      .tally span.hint { display: none; }
+      .lib-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * clamp(18px, 4vw, 44px)); padding-inline: clamp(18px, 4vw, 44px); }
+      .lib-nav a { white-space: nowrap; }
+      .cmp { padding: 16px; }
+    }
+  </style>
+</head>
+<body class="linen">
+  <div class="wrap">
+    <header class="lib-head">
+      <h1>Bibliothèque de composants</h1>
+      <p>Chaque bloc est une proposition pour le site. Ils sont animés pour de vrai : survolez, cliquez, faites défiler.
+         Marquez chacun <strong>Garder</strong>, <strong>Peut-être</strong> ou <strong>Non</strong>. Votre choix reste enregistré dans ce navigateur,
+         et « Copier ma sélection » donne la liste à renvoyer.</p>
+      <p>Les couleurs ne sont pas définitives : la pastille « Couleurs » change la palette de toute la page.
+         Voir aussi <a href="index.html">la page d'accueil</a> et <a href="carte.html">la carte de visite</a> qui en utilisent une partie.</p>
+    </header>
+    <nav class="lib-nav">
+      <a href="#ambiance">Ambiance</a><a href="#fil">Le fil</a><a href="#contact">Contact</a><a href="#contenu">Contenu</a><a href="#partage">Partage</a><a href="#ludique">Ludique</a>
+    </nav>
+
+    <!-- ===================== AMBIANCE ===================== -->
+    <section class="group" id="ambiance">
+      <h2>Ambiance</h2>
+      <p>Des matières en fond, très discrètes, pour évoquer le tissu sans en faire trop.</p>
+      <div class="cards">
+        <article class="cmp" id="C01" data-name="Toile de lin">
+          <div class="cmp-top"><span class="cmp-id">C01</span><h3>Toile de lin</h3><span class="used">accueil · carte</span></div>
+          <p>Une trame tissée presque invisible sur le fond, comme une toile à broder.</p>
+          <div class="demo linen" style="background-color:var(--bg2)"><span style="font:400 1.6rem var(--font-display)">Fond façon toile</span></div>
+        </article>
+        <article class="cmp" id="C02" data-name="Grain papier">
+          <div class="cmp-top"><span class="cmp-id">C02</span><h3>Grain papier</h3><span class="used">accueil · carte</span></div>
+          <p>Un léger grain sur toute la page : le rendu paraît plus « matière », moins numérique.</p>
+          <div class="demo" style="grid-template-columns:1fr 1fr;gap:12px;padding:12px">
+            <div style="height:130px;border-radius:12px;background:var(--soft);display:grid;place-items:center">sans</div>
+            <div class="grain-local" style="height:130px;border-radius:12px;background:var(--soft);display:grid;place-items:center">avec</div>
+          </div>
+        </article>
+        <article class="cmp" id="C03" data-name="Bord cousu">
+          <div class="cmp-top"><span class="cmp-id">C03</span><h3>Bord cousu</h3><span class="used">partout</span></div>
+          <p>Un point avant tout autour d'un bloc. Au survol, le fil « avance », comme si on cousait.</p>
+          <div class="demo"><div class="stitched hover-run" style="padding:34px 44px;--stitch-c:var(--accent);background:var(--bg2);border-radius:6px">Survolez-moi</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== LE FIL ===================== -->
+    <section class="group" id="fil">
+      <h2>Le fil</h2>
+      <p>Le motif principal : un fil rouge qui se coud, se dessine et relie les éléments.</p>
+      <div class="cards">
+        <article class="cmp" id="C04" data-name="Fil au défilement">
+          <div class="cmp-top"><span class="cmp-id">C04</span><h3>Fil au défilement</h3><span class="used">accueil</span></div>
+          <p>Un fil traverse toute la page et se coud au fur et à mesure qu'on descend, aiguille en tête. Faites défiler la zone.</p>
+          <div class="demo flush"><div class="demo-scroll" data-thread-page data-thread-self>
+            <p>Faites défiler ↓</p><p>Le fil suit votre lecture…</p><p>…passe derrière le texte…</p><p>…et relie les sections entre elles.</p><p>Fin du fil ✕</p>
+          </div></div>
+        </article>
+        <article class="cmp" id="C05" data-name="Soulignement brodé">
+          <div class="cmp-top"><span class="cmp-id">C05</span><h3>Soulignement brodé</h3><span class="used">accueil</span></div>
+          <p>Un mot-clé du titre se fait souligner par un point avant qui se brode sous vos yeux.</p>
+          <div class="demo"><button class="replay" data-replay="#u1">Rejouer</button>
+            <p class="demo-title">Brodé <span class="u-draw">à la main<svg id="u1" data-stitch-draw="1.4" viewBox="0 0 300 26"><path class="thread" d="M3 14 C 60 3, 120 22, 180 11 S 270 7, 297 15"/></svg></span></p>
+          </div>
+        </article>
+        <article class="cmp" id="C06" data-name="Monogramme point de croix">
+          <div class="cmp-top"><span class="cmp-id">C06</span><h3>Monogramme au point de croix</h3><span class="used">accueil · carte</span></div>
+          <p>L'initiale de la marque, brodée en petites croix qui apparaissent une à une. Peut servir de logo provisoire.</p>
+          <div class="demo"><button class="replay" data-replay="#x1">Rejouer</button><div class="xstitch" id="x1" data-xstitch></div></div>
+        </article>
+        <article class="cmp" id="C07" data-name="Badge texte tournant">
+          <div class="cmp-top"><span class="cmp-id">C07</span><h3>Badge au texte tournant</h3><span class="used">accueil</span></div>
+          <p>Un cachet rond qui tourne lentement, comme un tambour à broder. Le texte se règle dans config.js.</p>
+          <div class="demo"><div class="ring" data-ring><svg class="ico"><use href="#i-needle"/></svg></div></div>
+        </article>
+        <article class="cmp" id="C08" data-name="Ruban défilant">
+          <div class="cmp-top"><span class="cmp-id">C08</span><h3>Ruban défilant</h3><span class="used">accueil</span></div>
+          <p>Un galon qui fait défiler les prestations, légèrement incliné. S'arrête au survol.</p>
+          <div class="demo flush" style="padding:40px 0"><div class="marquee tilt" data-marquee="prestations"></div></div>
+        </article>
+        <article class="cmp" id="C09" data-name="Apparition au défilement">
+          <div class="cmp-top"><span class="cmp-id">C09</span><h3>Apparition au défilement</h3><span class="used">partout</span></div>
+          <p>Les blocs glissent doucement en place quand ils arrivent à l'écran. Désactivé si le visiteur a demandé moins d'animations.</p>
+          <div class="demo"><button class="replay" data-replay-reveal>Rejouer</button>
+            <div class="reveal-demo"><div data-reveal="1"></div><div data-reveal="2"></div><div data-reveal="3"></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="group" id="contact">
+      <h2>Contact</h2>
+      <p>L'information principale du site : rendre le contact évident et facile, sur ordinateur comme sur téléphone.</p>
+      <div class="cards">
+        <article class="cmp" id="C10" data-name="Tuiles de contact">
+          <div class="cmp-top"><span class="cmp-id">C10</span><h3>Tuiles de contact</h3><span class="used">accueil</span></div>
+          <p>Trois grandes tuiles cliquables. Au survol, la couleur monte comme un fil qu'on tire, et la couture s'anime.</p>
+          <div class="demo" style="display:block">
+            <div class="contact-tiles">
+              <a class="ctile stitched" data-href="telephone" href="#"><svg class="ico"><use href="#i-tel"/></svg><svg class="arrow"><use href="#i-arrow"/></svg><span class="k">Appeler</span><span class="v" data-site="telephone"></span></a>
+              <a class="ctile stitched" data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg><svg class="arrow"><use href="#i-arrow"/></svg><span class="k">Écrire</span><span class="v" data-site="email"></span></a>
+              <a class="ctile stitched" data-href="instagram" href="#"><svg class="ico"><use href="#i-insta"/></svg><svg class="arrow"><use href="#i-arrow"/></svg><span class="k">Instagram</span><span class="v" data-site="instagram"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="cmp" id="C11" data-name="Bouton cousu">
+          <div class="cmp-top"><span class="cmp-id">C11</span><h3>Bouton cousu</h3><span class="used">accueil</span></div>
+          <p>Boutons avec une couture en pointillés qui avance au survol, en version pleine ou légère.</p>
+          <div class="demo"><div class="row">
+            <a class="stitched btn-stitch solid" href="#"><svg class="ico"><use href="#i-mail"/></svg>Me contacter</a>
+            <a class="stitched btn-stitch" href="#">Voir les créations</a>
+          </div></div>
+        </article>
+        <article class="cmp" id="C12" data-name="Grand lien e-mail">
+          <div class="cmp-top"><span class="cmp-id">C12</span><h3>Grand lien e-mail</h3><span class="used">accueil</span></div>
+          <p>L'adresse e-mail en très grand, soulignée d'un point avant qui défile au survol. Impossible à rater.</p>
+          <div class="demo"><a class="mega-link" data-href="email" data-site="email" href="#" style="font-size:clamp(1.6rem,4vw,2.6rem)"></a></div>
+        </article>
+        <article class="cmp" id="C13" data-name="Copier en un clic">
+          <div class="cmp-top"><span class="cmp-id">C13</span><h3>Copier en un clic</h3><span class="used">accueil · carte</span></div>
+          <p>Pour ceux qui n'ont pas de logiciel de messagerie : l'adresse ou le numéro se copie, avec un petit message de confirmation.</p>
+          <div class="demo"><div class="row">
+            <button class="chip-btn" data-copy="email"><svg class="ico"><use href="#i-copy"/></svg>Copier l'e-mail</button>
+            <button class="chip-btn" data-copy="telephone"><svg class="ico"><use href="#i-copy"/></svg>Copier le numéro</button>
+          </div></div>
+        </article>
+        <article class="cmp" id="C14" data-name="Badge disponibilité">
+          <div class="cmp-top"><span class="cmp-id">C14</span><h3>Badge disponibilité</h3><span class="used">accueil · carte</span></div>
+          <p>Un petit signal vivant : « Commandes ouvertes », « Complet jusqu'en mars »… Se change en une ligne dans config.js.</p>
+          <div class="demo"><span class="dispo" data-site="disponibilite"></span></div>
+        </article>
+        <article class="cmp" id="C15" data-name="Barre contact mobile">
+          <div class="cmp-top"><span class="cmp-id">C15</span><h3>Barre de contact mobile</h3><span class="used">accueil (téléphone)</span></div>
+          <p>Sur téléphone, une barre fixe en bas de l'écran : appeler ou écrire est toujours à portée de pouce.</p>
+          <div class="demo">
+            <nav class="dock demo" aria-label="Contact rapide">
+              <a data-href="telephone" href="#"><svg class="ico"><use href="#i-tel"/></svg>Appeler</a>
+              <a data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg>Écrire</a>
+              <a data-href="instagram" href="#"><svg class="ico"><use href="#i-insta"/></svg>Instagram</a>
+            </nav>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== CONTENU ===================== -->
+    <section class="group" id="contenu">
+      <h2>Contenu</h2>
+      <p>Pour montrer le travail et répondre aux questions, sans alourdir.</p>
+      <div class="cards">
+        <article class="cmp" id="C16" data-name="Galerie glissable">
+          <div class="cmp-top"><span class="cmp-id">C16</span><h3>Galerie glissable</h3><span class="used">accueil</span></div>
+          <p>Les créations défilent à l'horizontale (glisser à la souris ou au doigt), dans des cadres en forme de tambour, d'arche et de carré.</p>
+          <div class="demo flush" style="padding-top:10px"><div class="hgallery" data-gallery="6" data-drag-scroll style="--gpad:18px;grid-auto-columns:200px"></div></div>
+        </article>
+        <article class="cmp" id="C17" data-name="Liste à survol">
+          <div class="cmp-top"><span class="cmp-id">C17</span><h3>Liste à survol avec photo</h3><span class="used">accueil</span></div>
+          <p>Les prestations en grande liste élégante ; au survol d'une ligne, une photo apparaît et suit la souris.</p>
+          <div class="demo" style="display:block"><ul class="reveal-list" data-list="prestations" data-hover-reveal></ul></div>
+        </article>
+        <article class="cmp" id="C18" data-name="Étapes">
+          <div class="cmp-top"><span class="cmp-id">C18</span><h3>Étapes reliées par un fil</h3><span class="used">accueil</span></div>
+          <p>« Comment ça se passe » en trois temps, reliés par une couture. Rassure avant de commander.</p>
+          <div class="demo" style="display:block"><ol class="steps" data-steps></ol></div>
+        </article>
+        <article class="cmp" id="C19" data-name="FAQ">
+          <div class="cmp-top"><span class="cmp-id">C19</span><h3>Questions fréquentes</h3><span class="used">accueil</span></div>
+          <p>Questions dépliables. Le « + » pivote et devient un point de croix « ✕ » quand on ouvre.</p>
+          <div class="demo" style="display:block"><div data-faq></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== PARTAGE ===================== -->
+    <section class="group" id="partage">
+      <h2>Partage</h2>
+      <p>Pour la carte de visite : la diffuser et l'enregistrer facilement.</p>
+      <div class="cards">
+        <article class="cmp" id="C20" data-name="Étiquette suspendue">
+          <div class="cmp-top"><span class="cmp-id">C20</span><h3>Étiquette suspendue</h3><span class="used">carte</span></div>
+          <p>La carte de visite en forme d'étiquette de vêtement : œillet, ficelle, couture et petite étiquette tissée « fait main ». Elle se balance doucement.</p>
+          <div class="demo" style="padding-top:70px;background:var(--bg2)">
+            <div class="hang-tag stitched sway" style="width:260px;padding:58px 20px 26px">
+              <span class="string"></span><span class="eyelet"></span><span class="woven">fait main</span>
+              <div style="font:400 1.5rem var(--font-display)" data-site="nom"></div>
+              <div style="font:500 1.1rem var(--font-script);color:var(--accent)" data-site="metier"></div>
+            </div>
+          </div>
+        </article>
+        <article class="cmp" id="C21" data-name="Ajouter aux contacts">
+          <div class="cmp-top"><span class="cmp-id">C21</span><h3>Ajouter aux contacts</h3><span class="used">carte</span></div>
+          <p>Un bouton qui télécharge une fiche contact (vCard) : sur téléphone, elle s'ajoute au répertoire en un geste.</p>
+          <div class="demo"><button class="stitched btn-stitch solid" data-vcard><svg class="ico"><use href="#i-contact"/></svg>Ajouter aux contacts</button></div>
+        </article>
+        <article class="cmp" id="C22" data-name="Partager">
+          <div class="cmp-top"><span class="cmp-id">C22</span><h3>Partager</h3><span class="used">carte</span></div>
+          <p>Sur téléphone, ouvre le menu de partage (SMS, WhatsApp, Messenger…). Sur ordinateur, copie le lien.</p>
+          <div class="demo"><button class="chip-btn" data-share><svg class="ico"><use href="#i-share"/></svg>Partager la carte</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== LUDIQUE ===================== -->
+    <section class="group" id="ludique">
+      <h2>Ludique</h2>
+      <p>Des petits plus pour surprendre. À doser : un seul suffit.</p>
+      <div class="cards">
+        <article class="cmp" id="C23" data-name="Fil qui suit la souris">
+          <div class="cmp-top"><span class="cmp-id">C23</span><h3>Fil qui suit la souris</h3><span class="used">option</span></div>
+          <p>Un fil pointillé suit le curseur et s'efface aussitôt, comme une aiguille qui passe. Ordinateur uniquement.</p>
+          <div class="demo" data-thread-cursor style="min-height:220px"><span style="color:var(--muted)">Bougez la souris ici</span></div>
+        </article>
+        <article class="cmp" id="C24" data-name="Brodez ici">
+          <div class="cmp-top"><span class="cmp-id">C24</span><h3>Brodez ici</h3><span class="used">option</span></div>
+          <p>Un mini jeu : le visiteur dessine au point avant sur une toile Aïda. Amusant en bas de page ou sur la page 404.</p>
+          <div class="stitch-pad" data-stitch-pad>
+            <span class="hint">dessinez avec la souris ou le doigt…</span>
+            <div class="pad-tools">
+              <button data-pad-color="--accent" aria-pressed="true" title="Couleur 1"></button>
+              <button data-pad-color="--accent2" aria-pressed="false" title="Couleur 2"></button>
+              <button data-pad-color="--ink" aria-pressed="false" title="Couleur 3"></button>
+              <button class="chip-btn" data-pad-clear style="background:var(--bg)">Effacer</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="tally" role="status">
+    <span><strong id="n-keep">0</strong> gardés · <strong id="n-maybe">0</strong> peut-être</span>
+    <span class="hint">sur 24</span>
+    <button type="button" id="copy-sel">Copier ma sélection</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/components.js"></script>
+  <script>
+    /* Vote Garder / Peut-être / Non, mémorisé dans le navigateur */
+    (function () {
+      var KEY = "broderie-composants", votes = {};
+      try { votes = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".cmp"));
+      var labels = { keep: "Garder", maybe: "Peut-être", no: "Non" };
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+      function paint() {
+        var n = { keep: 0, maybe: 0 };
+        cards.forEach(function (c) {
+          var v = votes[c.id]; c.classList.remove("keep", "maybe", "no"); if (v) c.classList.add(v);
+          if (n[v] != null) n[v]++;
+          c.querySelectorAll(".vote button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
+        });
+        document.getElementById("n-keep").textContent = n.keep;
+        document.getElementById("n-maybe").textContent = n.maybe;
+      }
+      cards.forEach(function (c) {
+        var box = document.createElement("div"); box.className = "vote";
+        Object.keys(labels).forEach(function (v) {
+          var b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = labels[v];
+          b.addEventListener("click", function () { votes[c.id] = votes[c.id] === v ? undefined : v; save(); paint(); });
+          box.appendChild(b);
+        });
+        c.appendChild(box);
+      });
+      paint();
+      document.getElementById("copy-sel").addEventListener("click", function () {
+        var out = Object.keys(labels).map(function (v) {
+          var list = cards.filter(function (c) { return votes[c.id] === v; }).map(function (c) { return c.id + " " + c.dataset.name; });
+          return labels[v] + " : " + (list.length ? list.join(", ") : "—");
+        });
+        out.push("Palette : " + (document.documentElement.getAttribute("data-palette") || "craie"));
+        window.Broderie.copy(out.join("\n"), "Sélection copiée ✓");
+      });
+      /* boutons « Rejouer » */
+      document.querySelectorAll("[data-replay]").forEach(function (b) {
+        b.addEventListener("click", function () { var t = document.querySelector(b.dataset.replay); if (t && t.replay) t.replay(); });
+      });
+      document.querySelectorAll("[data-replay-reveal]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var items = b.parentNode.querySelectorAll("[data-reveal]");
+          items.forEach(function (i) { i.classList.remove("is-in"); });
+          setTimeout(function () { items.forEach(function (i) { i.classList.add("is-in"); }); }, 350);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

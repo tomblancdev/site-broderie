@@ -1,0 +1,285 @@
+/* =========================================================
+   COMPOSANTS « FIL » — chaque bloc porte son numéro (C01…)
+   tel qu'il apparaît dans composants.html.
+   Les couleurs viennent de brand.css (--bg, --ink, --accent…).
+   ========================================================= */
+:root { --ease: cubic-bezier(.6, .1, .3, 1); --line: color-mix(in srgb, var(--ink) 14%, transparent); }
+.ico { width: 22px; height: 22px; flex: none; }
+
+/* ---------- C01 Toile de lin : trame tissée très légère ---------- */
+.linen {
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--ink) 4%, transparent) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 3%, transparent) 0 1px, transparent 1px 4px);
+}
+
+/* ---------- C02 Grain papier ---------- */
+.grain::after, .grain-local::after {
+  content: ""; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.grain::after { position: fixed; z-index: 400; }
+.grain-local { position: relative; }
+.grain-local::after { position: absolute; border-radius: inherit; }
+
+/* ---------- C03 Bord cousu : point avant tout autour, qui « court » au survol ---------- */
+.stitched { position: relative; --st: 14px; --sw: 1.6px; --inset: 8px; --stitch-c: currentColor; }
+.stitched::before {
+  content: ""; position: absolute; inset: var(--inset); pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(90deg, var(--stitch-c) 55%, transparent 0) 0 0 / var(--st) var(--sw) repeat-x,
+    linear-gradient(90deg, var(--stitch-c) 55%, transparent 0) 0 100% / var(--st) var(--sw) repeat-x,
+    linear-gradient(0deg, var(--stitch-c) 55%, transparent 0) 0 0 / var(--sw) var(--st) repeat-y,
+    linear-gradient(0deg, var(--stitch-c) 55%, transparent 0) 100% 0 / var(--sw) var(--st) repeat-y;
+}
+.stitched.run::before, .stitched.hover-run:hover::before, .btn-stitch:hover::before, .ctile:hover::before, .crow:hover::before {
+  animation: stitch-run .9s linear infinite;
+}
+@keyframes stitch-run { to { background-position: 14px 0, -14px 100%, 0 -14px, 100% 14px; } }
+
+/* ---------- C04 Fil au défilement (dessiné par components.js) ---------- */
+[data-thread-page] { position: relative; }
+.page-thread { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+.thread { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 9 6; stroke-linecap: round; }
+.page-thread .thread { stroke-width: 1.8; stroke-dasharray: 11 7; opacity: .6; }
+.page-thread .needle { fill: var(--ink); opacity: .75; }
+
+/* ---------- C05 Soulignement brodé qui se dessine ---------- */
+.u-draw { position: relative; display: inline-block; white-space: nowrap; }
+.u-draw > svg { position: absolute; left: -3%; width: 106%; top: 82%; height: auto; overflow: visible; pointer-events: none; }
+
+/* ---------- C06 Monogramme au point de croix ---------- */
+.xstitch { width: 120px; aspect-ratio: 1; color: var(--accent); display: inline-block; }
+.xstitch-svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.xstitch-svg path { stroke: currentColor; stroke-width: .23; stroke-linecap: round; fill: none; }
+.xs { opacity: 0; transform: scale(.2); transform-box: fill-box; transform-origin: center; }
+.is-in .xs { animation: xs-in .35s var(--ease) forwards; }
+@keyframes xs-in { to { opacity: 1; transform: none; } }
+
+/* ---------- C07 Badge au texte tournant ---------- */
+.ring { position: relative; width: 170px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
+.ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 26s linear infinite; }
+.ring-svg text { font: 600 12.5px var(--font-ui); letter-spacing: .18em; text-transform: uppercase; fill: var(--ink); }
+.ring .ico { width: 38%; height: 38%; color: var(--accent); }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* ---------- C08 Ruban défilant ---------- */
+.marquee { overflow: hidden; background: var(--accent); color: var(--on-accent); padding: 16px 0; font: 400 clamp(1.3rem, 3vw, 2rem)/1 var(--font-display); }
+.marquee.tilt { transform: rotate(-1.6deg); margin: 0 -2vw; }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group { display: flex; }
+.marquee-group span { padding: 0 .6em; white-space: nowrap; }
+.marquee-group span::after { content: "✕"; font: 400 .55em var(--font-ui); margin-left: 1.2em; vertical-align: middle; opacity: .8; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- C09 Apparition au défilement ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal="2"] { transition-delay: .12s; }
+.js [data-reveal="3"] { transition-delay: .24s; }
+
+/* ---------- C10 Tuiles de contact ---------- */
+.contact-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.ctile {
+  position: relative; display: flex; flex-direction: column; gap: 3px; padding: 22px 22px 20px; min-height: 150px;
+  text-decoration: none; color: var(--ink); background: var(--surface); border-radius: 18px;
+  overflow: hidden; isolation: isolate; transition: color .35s var(--ease), transform .35s var(--ease), box-shadow .35s;
+  --inset: 7px; --stitch-c: color-mix(in srgb, var(--ink) 22%, transparent);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 26px -14px rgba(0,0,0,.18);
+}
+.ctile::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: translateY(101%); transition: transform .5s var(--ease); z-index: -1; }
+.ctile:hover, .ctile:focus-visible { color: var(--on-accent); transform: translateY(-3px); box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--accent) 60%, transparent); --stitch-c: color-mix(in srgb, var(--on-accent) 75%, transparent); }
+.ctile:hover::after, .ctile:focus-visible::after { transform: none; }
+.ctile .ico { width: 26px; height: 26px; margin-bottom: auto; padding-bottom: 18px; box-sizing: content-box; }
+.ctile .k { font: 500 .72rem/1 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; opacity: .65; }
+.ctile .v { font: 500 clamp(1.02rem, 1.7vw, 1.22rem)/1.25 var(--font-ui); word-break: break-word; }
+.ctile .arrow { position: absolute; top: 20px; right: 20px; width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.ctile:hover .arrow { transform: translate(3px, -3px); }
+
+/* ---------- C11 Bouton cousu ---------- */
+.btn-stitch {
+  --inset: 0px; display: inline-flex; align-items: center; gap: .6em; padding: .95em 1.5em;
+  font: 500 1rem/1 var(--font-ui); text-decoration: none; color: var(--ink); background: transparent; border: 0; cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.btn-stitch.solid { background: var(--accent); color: var(--on-accent); --inset: 4px; --stitch-c: color-mix(in srgb, var(--on-accent) 70%, transparent); border-radius: 3px; }
+.btn-stitch .ico { width: 18px; height: 18px; }
+
+/* ---------- C12 Grand lien e-mail ---------- */
+.mega-link {
+  display: inline-block; font: 400 clamp(1.9rem, 6.4vw, 5.2rem)/1.05 var(--font-display); letter-spacing: -.035em;
+  text-decoration: none; color: inherit; padding-bottom: .14em; word-break: break-word;
+  background: linear-gradient(90deg, var(--accent) 55%, transparent 0) 0 100% / 18px 3px repeat-x;
+  transition: color .3s;
+}
+.mega-link:hover { color: var(--accent); animation: underline-run .7s linear infinite; }
+@keyframes underline-run { to { background-position: 18px 100%; } }
+
+/* ---------- C13 Copier en un clic + message ---------- */
+.chip-btn {
+  display: inline-flex; align-items: center; gap: .5em; padding: .6em 1em; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit;
+  font: 500 .86rem/1 var(--font-ui); cursor: pointer; text-decoration: none; transition: border-color .2s, color .2s, background .2s;
+}
+.chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.chip-btn .ico { width: 16px; height: 16px; }
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 160%); z-index: 500;
+  background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px;
+  font: 500 .9rem var(--font-ui); transition: transform .45s var(--ease); pointer-events: none; white-space: nowrap;
+}
+.toast.show { transform: translate(-50%, 0); }
+
+/* ---------- C14 Badge disponibilité ---------- */
+.dispo {
+  display: inline-flex; align-items: center; gap: .55em; padding: .5em .95em; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent2) 13%, transparent); color: var(--accent2); font: 500 .84rem/1 var(--font-ui);
+}
+.dispo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 2.2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); } 75%, 100% { box-shadow: 0 0 0 9px transparent; } }
+
+/* ---------- C15 Barre de contact mobile ---------- */
+.dock {
+  position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 120; display: none; grid-template-columns: repeat(3, 1fr);
+  gap: 6px; padding: 6px; border-radius: 22px; background: color-mix(in srgb, var(--ink) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+.dock a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 9px; border-radius: 16px; color: var(--bg); text-decoration: none; font: 500 .72rem/1 var(--font-ui); }
+.dock a:first-child { background: var(--accent); color: var(--on-accent); }
+.dock .ico { width: 20px; height: 20px; }
+.dock.demo { position: static; display: grid; max-width: 360px; margin: 0 auto; }
+@media (max-width: 760px) {
+  .dock { display: grid; }
+  body:has(.dock:not(.demo)) { padding-bottom: 82px; }
+  body:has(.dock:not(.demo)) .palette-switch { bottom: 86px; }
+  body:has(.dock:not(.demo)) .toast { bottom: 92px; }
+}
+
+/* ---------- C16 Galerie glissable (formes de tambour, arche, carré) ---------- */
+.hgallery {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 26vw, 320px); gap: clamp(14px, 2vw, 24px); align-items: start;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px var(--gpad, 24px) 26px; scroll-padding: 0 var(--gpad, 24px);
+  scrollbar-width: none; cursor: grab; user-select: none;
+}
+.hgallery::-webkit-scrollbar { display: none; }
+.hgallery.dragging { cursor: grabbing; scroll-snap-type: none; }
+.hgallery .g-item { scroll-snap-align: start; }
+.hgallery img { pointer-events: none; }
+.hgallery .g-item:nth-child(3n+1) :is(img, .g-ph) { border-radius: 50%; aspect-ratio: 1; box-shadow: 0 0 0 7px var(--bg), 0 0 0 10px #c8a57c; margin: 10px; width: calc(100% - 20px); }
+.hgallery .g-item:nth-child(3n+2) :is(img, .g-ph) { border-radius: 999px 999px 18px 18px; aspect-ratio: 4 / 5; }
+.hgallery .g-item:nth-child(3n) :is(img, .g-ph) { border-radius: 18px; aspect-ratio: 4 / 5; }
+.hgallery figcaption { font: 400 1.08rem/1.3 var(--font-display); margin-top: 12px; }
+.hgallery figcaption::before { content: "✕ "; color: var(--accent); font: .7em var(--font-ui); vertical-align: middle; }
+
+/* ---------- C17 Liste à survol (une photo suit la souris) ---------- */
+.reveal-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.reveal-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 4px; border-bottom: 1px solid var(--line);
+  font: 400 clamp(1.15rem, 2.2vw, 1.6rem)/1.2 var(--font-display); transition: padding .35s var(--ease), color .3s;
+}
+.reveal-list li::after { content: "✕"; font: .8rem var(--font-ui); color: var(--accent); transition: transform .45s var(--ease); }
+.reveal-list li:hover { padding-left: 16px; color: var(--accent); }
+.reveal-list li:hover::after { transform: rotate(90deg); }
+.reveal-float {
+  position: fixed; left: 0; top: 0; width: 170px; z-index: 150; pointer-events: none; opacity: 0;
+  border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.2); transition: opacity .25s;
+}
+.reveal-float.show { opacity: 1; }
+.reveal-float .g-ph::after { display: none; }
+
+/* ---------- C18 Étapes reliées par un fil ---------- */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.steps li { position: relative; padding-top: 62px; }
+.steps li::before {
+  content: ""; position: absolute; top: 21px; left: 52px; right: -22px; height: 2px;
+  background: linear-gradient(90deg, var(--accent) 55%, transparent 0) 0 0 / 12px 2px repeat-x;
+}
+.steps li:last-child::before { display: none; }
+.step-n {
+  position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--accent); color: var(--accent); font: 500 .85rem var(--font-ui); background: var(--bg);
+}
+.steps h3 { font: 400 1.45rem/1.2 var(--font-display); margin: 0 0 6px; }
+.steps p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; gap: 26px; }
+  .steps li::before { top: 52px; left: 21px; right: auto; width: 2px; height: calc(100% - 22px);
+    background: linear-gradient(0deg, var(--accent) 55%, transparent 0) 0 0 / 2px 12px repeat-y; }
+  .steps li { padding: 0 0 8px 66px; min-height: 60px; }
+}
+
+/* ---------- C19 Questions fréquentes ---------- */
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 20px 0; font: 500 1.08rem/1.35 var(--font-ui);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font: 300 1.7rem/1 var(--font-ui); color: var(--accent); transition: transform .35s var(--ease); }
+.faq-item[open] summary::after { transform: rotate(45deg); }   /* le + devient un point de croix */
+.faq-item p { margin: 0 0 22px; color: var(--muted); max-width: 62ch; }
+
+/* ---------- C20 Étiquette suspendue (carte de visite) ---------- */
+.hang-tag {
+  position: relative; width: min(440px, 100%); margin: 0 auto; padding: 70px 34px 30px; text-align: center;
+  background: var(--surface); border-radius: 12px 12px 18px 18px;
+  box-shadow: 0 1px 0 var(--line), 0 30px 60px -18px rgba(0,0,0,.25);
+  transform-origin: 50% -160px; --inset: 11px; --stitch-c: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.hang-tag.sway { animation: sway 7s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+.hang-tag .eyelet {
+  position: absolute; top: 24px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; z-index: 2;
+  background: var(--bg2); box-shadow: inset 0 2px 3px rgba(0,0,0,.3), 0 0 0 5px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.hang-tag .string {
+  position: absolute; left: 50%; bottom: calc(100% - 34px); width: 2px; height: 170px; margin-left: -1px; z-index: 3;
+  background: linear-gradient(to top, var(--accent) 70%, transparent);
+}
+.hang-tag .woven {
+  position: absolute; right: -9px; top: 38%; padding: 10px 6px; border-radius: 0 3px 3px 0; z-index: 2;
+  background: var(--accent); color: var(--on-accent); font: 600 .6rem/1 var(--font-ui); letter-spacing: .22em; text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+/* ---------- C23 Fil qui suit la souris ---------- */
+.thread-cursor { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.thread-cursor.fixed { position: fixed; z-index: 180; }
+
+/* ---------- C24 Brodez ici (petit jeu) ---------- */
+.stitch-pad {
+  position: relative; height: 260px; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.6px) 0 0 / 9px 9px, var(--bg2);
+}
+.stitch-pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.stitch-pad .hint { position: absolute; left: 14px; top: 12px; font: 500 1.2rem var(--font-script); color: var(--muted); pointer-events: none; }
+.pad-tools { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; align-items: center; }
+.pad-tools [data-pad-color] { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); cursor: pointer; box-shadow: 0 0 0 1px var(--line); padding: 0; }
+.pad-tools [aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+
+/* ---------- Accessibilité : pas d'animation si l'utilisateur l'a demandé ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .xs { opacity: 1; transform: none; }
+}
+
+/* C10 sur petit écran : tuiles compactes en lignes */
+@media (max-width: 600px) {
+  .ctile { min-height: 0; flex-direction: row; align-items: center; gap: 14px; padding: 16px 46px 16px 18px; }
+  .ctile .ico { padding-bottom: 0; margin: 0; }
+  .ctile .k { display: none; }
+  .ctile .arrow { top: calc(50% - 9px); }
+}
+
+/* C16 sur téléphone : une photo et demie visible, pour inviter à glisser */
+@media (max-width: 560px) { .hgallery { grid-auto-columns: 68vw; } }
+
+/* C15 : la barre apparaît seulement une fois le premier écran passé */
+.dock[data-dock-after] { transform: translateY(140%); transition: transform .45s var(--ease); }
+.dock[data-dock-after].show { transform: none; }
+
+/* C04 sur téléphone : le fil se fait plus discret derrière le texte */
+@media (max-width: 760px) { .page-thread .thread { opacity: .3; } .page-thread .needle { opacity: .45; } }
