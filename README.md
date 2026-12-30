@@ -34,6 +34,23 @@ python3 -m http.server 8000
   For strict GDPR, self-host the fonts instead of loading them from Google.
 - Logo: drop the file in `images/` and set `logo: "images/logo.svg"` in `config.js`.
 
+## Texts for robots (search engines that do not run scripts)
+
+`index.html` holds a hand-written copy of the main texts and links from `config.js` (name, job line, presentation,
+services, town, phone, WhatsApp, Instagram). On screen `config.js` always wins; the copy is what a robot without
+JavaScript reads. **When one of those values changes in `config.js`, change it in `index.html` too.**
+
+## Logo and link previews
+
+- The logo is made of separate pieces in `images/logo/`: `fleur.svg` (the sunflower with a button heart), `bouton.svg`
+  (the button alone, used in front of section titles and as list mark), `favicon.svg` (simplified flower for small sizes).
+- `logo` in `config.js` puts the flower in the header and on the card; `nomLogo` writes the name like the logo
+  (first part upright, second part italic in the thread colour). Empty `logo` to fall back to the cross-stitch letter.
+- Tab and phone icons: `favicon-48.png`, `favicon.svg`, `apple-touch-icon.png`.
+- Link previews (WhatsApp, Messenger, SMS…): the `og:` tags in the `<head>` of `index.html` and `carte.html`, with the
+  image `images/logo/partage.jpg` (1200 × 630). **The site's address is hard-coded in those tags**: replace
+  `https://tomblancdev.github.io/site-broderie/` in both files if the site moves to its own domain name.
+
 ## Instagram
 
 - The "Suivre sur Instagram" button just links to the account: always works, no cookies.

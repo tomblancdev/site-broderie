@@ -16,8 +16,9 @@
   }
   function isEmpty(v) { return v == null || v === "" || (Array.isArray(v) && !v.length); }
 
-  // Titre de l'onglet
-  if (S.nom) document.title = S.nom + (S.metier ? " — " + S.metier : "");
+  // Titre de l'onglet : celui écrit dans la page (c'est lui que lisent Google et les aperçus de lien) ;
+  // on ne le fabrique à partir de config.js que si la page n'en a pas.
+  if (S.nom && !document.title.trim()) document.title = S.nom + (S.metier ? " — " + S.metier : "");
 
   // Palette
   var params = new URLSearchParams(location.search);
@@ -32,6 +33,14 @@
     var k = el.getAttribute("data-site");
     if (k === "instagram") { if (handle) el.textContent = "@" + handle; return; }
     if (k === "annee") { el.textContent = new Date().getFullYear(); return; }
+    // Nom écrit comme le logo : <span data-site="nom" data-wordmark> (ou data-wordmark="stack" pour deux lignes)
+    if (k === "nom" && el.hasAttribute("data-wordmark") && Array.isArray(S.nomLogo) && S.nomLogo.length === 2) {
+      var a = document.createElement("span"), b = document.createElement("em");
+      a.textContent = S.nomLogo[0]; b.textContent = S.nomLogo[1];
+      el.textContent = ""; el.appendChild(a); el.appendChild(document.createTextNode(" ")); el.appendChild(b);
+      el.classList.add("wordmark"); if (el.getAttribute("data-wordmark") === "stack") el.classList.add("stack");
+      return;
+    }
     if (!isEmpty(S[k])) el.textContent = S[k];
   });
 
@@ -51,7 +60,7 @@
   $$("[data-if]").forEach(function (el) {
     var k = el.getAttribute("data-if");
     var v = k === "instagram" ? handle : S[k];
-    if (isEmpty(v)) el.hidden = true;
+    el.hidden = isEmpty(v);                            // vide = masqué ; rempli = affiché, même si la page le masquait
   });
 
   // Logo image facultatif
@@ -62,6 +71,7 @@
 
   // Listes : <ul data-list="prestations">
   $$("[data-list]").forEach(function (ul) {
+    ul.innerHTML = "";                                 // la page contient déjà une copie (pour les robots) : on la remplace
     (S[ul.getAttribute("data-list")] || []).forEach(function (t) {
       var li = document.createElement("li"); li.textContent = t; ul.appendChild(li);
     });

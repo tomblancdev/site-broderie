@@ -2,11 +2,15 @@
    CONFIGURATION DU SITE — le seul fichier à modifier
    pour changer les textes, les contacts et les photos.
    (Les couleurs et polices sont dans assets/brand.css)
+   ⚠ index.html contient une copie de quelques textes (nom, métier, présentation,
+   prestations, ville, téléphone, WhatsApp, Instagram) pour les robots sans
+   JavaScript : si vous les changez ici, recopiez-les aussi là-bas.
    ========================================================= */
 window.SITE = {
   nom: "Vos Envies Mes Aiguilles",            // nom de la marque / de l'atelier
-  monogramme: "V",                            // lettre affichée dans le rond (design « Carte »)
-  logo: "",                                   // ex. "images/logo.svg" — laisser vide pour un logo texte
+  nomLogo: ["Vos envies", "Mes aiguilles"],   // le nom écrit comme le logo : 1re partie droite, 2e en italique couleur fil
+  monogramme: "V",                            // lettre au point de croix, affichée seulement si "logo" est vide
+  logo: "images/logo/fleur.svg",              // le tournesol au cœur de bouton — laisser vide "" pour revenir à la lettre
   metier: "Broderie & créations textiles",
   accroche: "Vous avez l'envie, j'ai les aiguilles. Pièces uniques, cousues et brodées sur mesure.",
   presentation:                               // 2 phrases maximum : le site reste léger
