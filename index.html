@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atelier — broderie</title>
-  <meta name="description" content="Broderie à la main et créations textiles uniques ou sur-mesure.">
+  <title>Vos Envies Mes Aiguilles — broderie, couture & personnalisation à Théza</title>
+  <meta name="description" content="Vos Envies Mes Aiguilles, à Théza (66) : broderie, couture et personnalisation. Sacs, déco, upcycling et créations pour enfants, en pièces uniques ou sur mesure.">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="assets/brand.css">
   <link rel="stylesheet" href="assets/components.css">
@@ -111,7 +111,8 @@
         <h1 data-reveal><span class="u-draw"><span data-site="nom">Atelier</span><svg data-stitch-draw="1.6" viewBox="0 0 300 26"><path class="thread" d="M3 14 C 60 3, 120 22, 180 11 S 270 7, 297 15"/></svg></span></h1>
         <p class="metier" data-site="metier" data-reveal="2"></p>
         <div class="cta" data-reveal="3">
-          <a class="stitched btn-stitch solid" data-if="email" data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg>Écrire un message</a>
+          <a class="stitched btn-stitch solid" data-if="whatsapp" data-href="whatsapp" href="#"><svg class="ico"><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
+          <a class="stitched btn-stitch solid" data-if="email" data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg>Écrire un e-mail</a>
           <a class="stitched btn-stitch" data-if="telephone" data-href="telephone" href="#"><svg class="ico"><use href="#i-tel"/></svg><span data-site="telephone"></span></a>
           <a class="stitched btn-stitch round" data-if="instagram" data-href="instagram" href="#" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg><span class="lbl">Instagram</span></a>
         </div>
@@ -158,10 +159,11 @@
     <section class="final" id="contact">
       <div class="wrap">
         <h2>Parlons de votre projet.</h2>
-        <a class="mega-link" data-if="email" data-href="email" data-site="email" href="#"></a>
+        <a class="mega-link" data-if="telephone" data-href="telephone" data-site="telephone" href="#"></a>
         <div class="alt">
-          <a data-if="telephone" data-href="telephone" href="#"><svg class="ico"><use href="#i-tel"/></svg><span data-site="telephone"></span></a>
+          <a data-if="whatsapp" data-href="whatsapp" href="#"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
           <a data-if="instagram" data-href="instagram" href="#"><svg class="ico"><use href="#i-insta"/></svg><span data-site="instagram"></span></a>
+          <a data-if="email" data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg><span data-site="email"></span></a>
           <button class="chip-btn" data-copy="email" data-if="email"><svg class="ico"><use href="#i-copy"/></svg>Copier l'e-mail</button>
         </div>
       </div>
@@ -178,8 +180,9 @@
   <!-- Téléphone : barre de contact qui apparaît une fois le premier écran passé -->
   <nav class="dock" data-dock-after="#accueil" aria-label="Contact rapide">
     <a data-href="telephone" href="#"><svg class="ico"><use href="#i-tel"/></svg>Appeler</a>
-    <a data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg>Écrire</a>
-    <a data-href="instagram" href="#"><svg class="ico"><use href="#i-insta"/></svg>Instagram</a>
+    <a data-if="whatsapp" data-href="whatsapp" href="#"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a data-if="email" data-href="email" href="#"><svg class="ico"><use href="#i-mail"/></svg>E-mail</a>
+    <a data-if="instagram" data-href="instagram" href="#"><svg class="ico"><use href="#i-insta"/></svg>Instagram</a>
   </nav>
 
   <script src="config.js"></script>

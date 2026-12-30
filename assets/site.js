@@ -9,6 +9,11 @@
     if (/^0\d{9}$/.test(d)) d = "+33" + d.slice(1);   // numéro français → format international
     return "tel:" + d;
   }
+  function waHref(t) {                                // lien WhatsApp : https://wa.me/ + numéro international sans « + »
+    var d = String(t || "").replace(/\D/g, "");
+    if (/^0\d{9}$/.test(d)) d = "33" + d.slice(1);   // numéro français → format international
+    return "https://wa.me/" + d;
+  }
   function isEmpty(v) { return v == null || v === "" || (Array.isArray(v) && !v.length); }
 
   // Titre de l'onglet
@@ -30,11 +35,12 @@
     if (!isEmpty(S[k])) el.textContent = S[k];
   });
 
-  // Liens : <a data-href="telephone|email|instagram">
+  // Liens : <a data-href="telephone|whatsapp|email|instagram">
   $$("[data-href]").forEach(function (el) {
     var k = el.getAttribute("data-href");
     if (k === "telephone" && S.telephone) el.href = telHref(S.telephone);
     else if (k === "email" && S.email) el.href = "mailto:" + S.email;
+    else if (k === "whatsapp" && S.whatsapp) { el.href = waHref(S.whatsapp); el.target = "_blank"; el.rel = "noopener"; }
     else if (k === "instagram" && handle) {
       el.href = "https://www.instagram.com/" + handle + "/";
       el.target = "_blank"; el.rel = "noopener";

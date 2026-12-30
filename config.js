@@ -4,22 +4,22 @@
    (Les couleurs et polices sont dans assets/brand.css)
    ========================================================= */
 window.SITE = {
-  nom: "Atelier Marie",                       // nom de la marque / de l'atelier
-  monogramme: "M",                            // lettre affichée dans le rond (design « Carte »)
+  nom: "Vos Envies Mes Aiguilles",            // nom de la marque / de l'atelier
+  monogramme: "V",                            // lettre affichée dans le rond (design « Carte »)
   logo: "",                                   // ex. "images/logo.svg" — laisser vide pour un logo texte
   metier: "Broderie & créations textiles",
-  accroche: "Des pièces brodées à la main, uniques ou sur-mesure.",
+  accroche: "Vous avez l'envie, j'ai les aiguilles. Pièces uniques, cousues et brodées sur mesure.",
   presentation:                               // 2 phrases maximum : le site reste léger
-    "Je brode à la main vêtements, linge et petits objets. " +
-    "Chaque pièce est unique, et je peux aussi personnaliser les vôtres.",
-  ville: "Lyon et alentours",
+    "Je couds, je brode et je personnalise : sacs, vêtements, déco et créations pour enfants. " +
+    "Chaque pièce part de votre idée, ou d'un tissu à qui j'offre une seconde vie.",
+  ville: "Théza et alentours",
   disponibilite: "Commandes ouvertes",        // petit badge vert ; vide = masqué
-  texteCercle: "brodé à la main · pièce unique · fait avec soin · ",  // texte du badge tournant
+  texteCercle: "cousu & brodé à Théza · pièce unique · sur mesure · ",  // texte du badge tournant
 
   /* « Comment ça se passe » — vide [] pour masquer la section */
   etapes: [
     { titre: "On en parle", texte: "Vous me racontez votre idée." },
-    { titre: "Je brode", texte: "Dessin, couleurs, puis broderie à la main." },
+    { titre: "Je crée", texte: "Choix des tissus, couture et broderie." },
     { titre: "Vous recevez", texte: "En main propre ou par la poste." }
   ],
 
@@ -31,30 +31,39 @@ window.SITE = {
     { q: "Envoyez-vous les créations ?", r: "Oui, envoi soigné partout en France, ou remise en main propre près de chez moi." }
   ],
 
-  telephone: "06 12 34 56 78",
-  email: "contact@exemple.fr",
-  instagram: "atelier.exemple",               // le nom du compte, sans @
+  telephone: "06 62 44 17 94",
+  whatsapp: "06 62 44 17 94",                 // numéro WhatsApp (souvent le même) ; vide "" = pas de bouton WhatsApp
+  email: "",                                  // vide "" = aucun e-mail affiché sur le site
+  instagram: "vema_66",                       // le nom du compte, sans @
 
   prestations: [
-    "Créations brodées à la main",
-    "Personnalisation de vêtements",
-    "Cadeaux sur-mesure (naissance, mariage…)",
-    "Ateliers d'initiation à la broderie"
+    "Personnalisation",
+    "Sacs",
+    "Déco",
+    "Upcycling",
+    "Enfants"
   ],
 
-  /* Photos : EXEMPLES libres de droits (Wikimedia Commons) en attendant les vraies photos.
-     ⚠ À remplacer par ses propres créations avant la mise en ligne : un client doit voir SON travail.
-     "credit" et "source" alimentent la page Mentions légales (obligatoire pour ces licences). */
-  photoAccueil: { src: "images/exemples/atelier-tambour.jpg", credit: "Shixart1985 · CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Embroidered_fabric_rests_on_a_wooden_table_with_tools_beside_it_during_a_craft_session_in_a_sunny_outdoor_setting.jpg" },
-  photoAtelier: { src: "images/exemples/fil-et-aiguille.jpg", credit: "Albarubescens · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Knot_on_embroidery_thread.jpg" },
+  /* Photos : SES créations, reprises de son compte Instagram (@vema_66) avec outils/instagram.py.
+     Choix et légendes proposés : à valider avec elle (certaines pièces portent le prénom d'un client).
+     Ordre de la galerie : les photos n° 1, 4, 7, 10 s'affichent en rond, les autres en portrait.
+     Les anciennes photos d'exemple (Wikimedia) sont toujours dans images/exemples/, plus utilisées. */
+  photoAccueil: { src: "images/veste-jean-mariee.jpg", alt: "Veste en jean brodée « Appelez-moi Madame »" },
+  photoAtelier: { src: "images/sac-banane-doublure.jpg", alt: "Sac banane en velours ouvert sur sa doublure" },
 
   galerie: [
-    { src: "images/exemples/tambour-point-epine.jpg", legende: "Tambour au point d'épine", credit: "Hey Paul Studios from Kansas City, MO, United States · CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Feather_Stitch_Green,_Blue,_and_Grey_Embroidery_Hoop_Art._Hand_Embroidered._(8355465843).jpg" },
-    { src: "images/exemples/pendentif-points-noeud.jpg", legende: "Pendentif aux points de nœud", credit: "Hey Paul Studios from Kansas City, MO, United States · CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Hand_Embroidered_Mini_Hoop_Necklace-Festive_French_Knots_(15244142526).jpg" },
-    { src: "images/exemples/point-de-croix-jardin.jpg", legende: "Jardin au point de croix", credit: "Friedrich Haag · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:002_2021_03_05_Handarbeit.jpg" },
-    { src: "images/exemples/pendentif-bleu-orange.jpg", legende: "Mini-tambour bleu et orange", credit: "Hey Paul Studios from Kansas City, MO, United States · CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Hand_Embroidered_Mini_Hoop_Necklace-Vibrant_Blue_Orange_and_White_(15080402109).jpg" },
-    { src: "images/exemples/point-avant-coton.jpg", legende: "Point avant sur coton", credit: "Kritzolina · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Embroidery_on_a_shawl_from_Punjab_05.jpg" },
-    { src: "images/exemples/pendentif-picot.jpg", legende: "Pendentif au picot tissé", credit: "Hey Paul Studios from Kansas City, MO, United States · CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Hand_Embroidered_Mini_Hoop_Necklace-Woven_Picot_(15080444890).jpg" }
+    { src: "images/serviette-cantine-herisson.webp", legende: "Serviette de cantine hérisson" },
+    { src: "images/sac-theme-marin.jpg", legende: "Sac brodé, thème marin" },
+    { src: "images/sac-a-dos-maternelle.jpg", legende: "Sac à dos de maternelle" },
+    { src: "images/polo-brode.jpg", legende: "Polo brodé" },
+    { src: "images/protege-carnet-de-sante.jpg", legende: "Protège carnet de santé" },
+    { src: "images/trousse-de-toilette.jpg", legende: "Trousse de toilette personnalisée" },
+    { src: "images/cape-de-bain-vache.jpg", legende: "Cape de bain enfant" },
+    { src: "images/sac-a-dos-enfant.jpg", legende: "Sac à dos enfant" },
+    { src: "images/sac-banane-cuir-dore.jpg", legende: "Sac banane en cuir doré" },
+    { src: "images/mariniere-personnalisee.jpg", legende: "Marinière personnalisée" },
+    { src: "images/bavoir-personnalise.webp", legende: "Bavoir personnalisé" },
+    { src: "images/cadre-mural-brode.jpg", legende: "Cadre mural brodé" }
   ],
 
   /* Instagram : collez ici les liens de quelques publications à mettre en avant
